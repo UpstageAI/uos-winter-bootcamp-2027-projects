@@ -1,241 +1,94 @@
-# Project Submission Repository
+# 2027 서울시립대학교 겨울학교 AI 에이전트 부트캠프 프로젝트 아카이브
 
-이 저장소는 교육 프로그램의 팀별 최종 프로젝트 제출을 위한 repository입니다.
+이 저장소는 **2027 서울시립대학교 겨울학교 AI 에이전트 부트캠프** 수강생 15명의 최종 AI 웹 서비스 프로젝트를 모아 보는 **웹 갤러리 아카이브**입니다.
 
-각 팀은 `projects/` 아래에 자신의 팀 폴더를 만들고, Pull Request(PR)로 제출합니다. 프로젝트 내부 구조와 기술 스택은 자유롭게 구성할 수 있지만, 제출 폴더명과 기본 설명 파일은 아래 규칙을 따라주세요.
+- 실습 스타터 템플릿 저장소: <https://github.com/UpstageAI/uos-winter-bootcamp-2027-starter>
+- 제출 일정: Day 5 (2027-01-19 화) 오전 배포 마감 후 선택 PR 제출 (일일 LMS 과제는 본인 GitHub 저장소 URL을 LMS에 제출합니다)
 
 ---
 
-## 1. 제출 구조
+## 1. 제출 폴더 구조
 
-각 팀은 `projects/` 아래에 하나의 팀 폴더만 만들어 제출합니다.
-
-```text
-projects/team01-project-name/
-projects/team02-project-name/
-projects/team12-ai-agent/
-```
-
-팀 폴더명은 아래 형식을 사용합니다.
+각 참여자는 `projects/` 아래에 **자신의 번호 폴더 1개만** 만들어 제출합니다. (`uos01`부터 `uos15`까지 본인 출석 번호를 사용합니다.)
 
 ```text
-teamNN-project-name
+projects/uos01-project-name/
+projects/uos02-scholarship-agent/
+projects/uos15-campus-guide/
 ```
 
-규칙:
+폴더명 규칙 (`uosNN-project-name`):
 
-- `NN`은 두 자리 팀 번호입니다. 예: `01`, `02`, `12`, `60`
-- `project-name`은 영어 소문자, 숫자, hyphen(`-`)만 사용합니다.
+- `NN`은 두 자리 참여자 번호입니다. (`01`부터 `15`까지)
+- `project-name`은 영어 소문자, 숫자, 하이픈(`-`)만 사용합니다.
 - 공백, 한글, 특수문자는 사용하지 않습니다.
 
-각 팀 폴더에는 아래 파일을 넣어주세요.
+각 폴더에는 아래 파일을 포함해 주세요.
 
 ```text
-projects/team01-project-name/
+projects/uos01-project-name/
 ├── README.md
 ├── project.yml
-└── 실제 프로젝트 파일들...
-```
-
-- `README.md`: 사람이 읽는 프로젝트 설명서입니다.
-- `project.yml`: 자동 검증, 프로젝트 목록 생성, 블로그/회고 글 초안 생성에 사용할 제출 정보 카드입니다.
-
----
-
-## 2. 팀별 README.md 작성 안내
-
-팀별 `README.md`에는 아래 섹션을 넣어주세요.
-
-아래 섹션 중 일부는 자동 검증에서 필수로 확인될 수 있고, 일부는 선택 항목으로 둘 수 있습니다. 현재 template에서는 `데모 영상`, `참고자료 / 발표자료`를 optional로 둘 수 있게 설정되어 있습니다.
-
-권장 섹션:
-
-1. 프로젝트 소개
-2. 문제 정의
-3. 문제 해결
-4. 핵심 기능
-5. 데모 영상
-6. 팀원 소개
-7. 참고자료 / 발표자료
-
-템플릿 파일을 복사해서 작성하면 됩니다.
-
-```bash
-cp templates/TEAM_README_TEMPLATE.md projects/team01-project-name/README.md
-```
-
-템플릿 위치:
-
-```text
-templates/TEAM_README_TEMPLATE.md
+└── 프로젝트 코드 (app/, data/, tests/, Dockerfile 등)
 ```
 
 ---
 
-## 3. project.yml 작성 안내
+## 2. README.md 및 project.yml 작성 안내
 
-`project.yml`은 프로젝트 정보를 기계가 읽기 쉬운 형태로 정리한 파일입니다.
-
-이 파일은 다음 용도로 사용될 수 있습니다.
-
-- 제출 형식 자동 검증
-- 전체 프로젝트 목록 자동 생성
-- 블로그/회고 글 초안 생성
-- 기술 스택 및 프로젝트 주제 분석
-
-템플릿 파일을 복사해서 작성하면 됩니다.
+템플릿 파일을 자신의 폴더로 복사해 수정합니다.
 
 ```bash
-cp templates/project.yml projects/team01-project-name/project.yml
+cp templates/TEAM_README_TEMPLATE.md projects/uos01-project-name/README.md
+cp templates/project.yml projects/uos01-project-name/project.yml
 ```
 
-템플릿 위치:
+- `README.md` 필수 섹션: `프로젝트 소개`, `문제 정의`, `문제 해결`, `핵심 기능`, `참여자 소개` (`데모 영상`, `참고자료 / 발표자료` 권장)
+- `project.yml` 핵심 필드: `team.number`, `team.folder_name`, `team.members`, `project.title`, `project.summary`, `links.deployed_url`(HuggingFace Spaces), `links.repository_url`(본인 GitHub 저장소)
 
-```text
-templates/project.yml
+---
+
+## 3. 프로젝트 파일 복사 방법
+
+본인 실습 저장소의 `.git`, `.venv`, `.env`, `chroma_data`를 제외하고 복사하세요. `.git` 폴더를 포함하면 submodule로 인식되어 PR 검증에 실패합니다.
+
+```bash
+mkdir -p projects/uos01-project-name
+
+rsync -av \
+  --exclude='.git' \
+  --exclude='.venv' \
+  --exclude='.env' \
+  --exclude='chroma_data' \
+  --exclude='__pycache__' \
+  /path/to/your-project/ projects/uos01-project-name/
 ```
 
 ---
 
-## 4. 프로젝트 파일 복사 방법
+## 4. Pull Request 제출 방법
 
-프로젝트를 복사할 때 내부 `.git` 폴더는 제출하지 마세요.
-
-`.git`까지 복사하면 GitHub에서 실제 파일이 아니라 submodule/gitlink처럼 등록되어, merge 후 파일이 보이지 않거나 검토가 어려워질 수 있습니다.
-
-권장 복사 방법:
-
-```bash
-# 팀 폴더 생성
-mkdir -p projects/team01-project-name
-
-# 프로젝트 파일 복사: 내부 .git 제외
-rsync -av --exclude='.git' /path/to/your-project/ projects/team01-project-name/
-```
-
----
-
-## 5. Pull Request 제출 방법
-
-Git이 처음이어도 아래 순서대로 진행하면 됩니다.
-
-### Step 1. 이 저장소를 Fork 하세요
-
-GitHub 페이지 우측 상단의 **Fork** 버튼을 클릭하면 자신의 GitHub 계정에 동일한 저장소가 복사됩니다.
-
-> Fork는 원본 저장소를 내 계정으로 복사하는 것입니다. 원본에 직접 영향을 주지 않으니 안심하세요.
-
-### Step 2. Fork한 저장소를 로컬에 Clone 하세요
-
-```bash
-git clone https://github.com/<내-GitHub-아이디>/<이-저장소-이름>.git
-cd <이-저장소-이름>
-```
-
-예시:
-
-```bash
-git clone https://github.com/my-github-id/project-submission-repo.git
-cd project-submission-repo
-```
-
-### Step 3. 팀 폴더를 만들고 프로젝트를 넣으세요
-
-```bash
-mkdir -p projects/team01-project-name
-rsync -av --exclude='.git' /path/to/your-project/ projects/team01-project-name/
-cp templates/TEAM_README_TEMPLATE.md projects/team01-project-name/README.md
-cp templates/project.yml projects/team01-project-name/project.yml
-```
-
-그 다음 `README.md`와 `project.yml`을 자신의 프로젝트에 맞게 수정하세요.
-
-### Step 4. Commit & Push 하세요
-
-```bash
-git add projects/team01-project-name
-git commit -m "[Team 01] 프로젝트 제출 - project-name"
-git push origin main
-```
-
-### Step 5. Pull Request를 만드세요
-
-1. GitHub에서 자신의 Fork 저장소로 이동합니다.
-2. 상단에 나타나는 **Contribute** 버튼을 클릭합니다.
-3. **Open pull request**를 클릭합니다.
-4. PR 제목을 아래 형식으로 작성합니다.
-
-```text
-[Team 01] 프로젝트 제출 - project-name
-```
-
-5. **Create pull request**를 클릭하면 제출 완료입니다.
-
-PR이 생성되면 자동 검증이 실행됩니다. 검증에 실패하면 GitHub Actions 로그를 보고 수정한 뒤 다시 push하면 됩니다.
+1. 이 저장소 오른쪽 위의 **Fork** 버튼으로 본인 계정에 복사합니다.
+2. Fork한 저장소를 클론합니다.
+   ```bash
+   git clone https://github.com/<내-GitHub-아이디>/uos-winter-bootcamp-2027-projects.git
+   cd uos-winter-bootcamp-2027-projects
+   ```
+3. `projects/uosNN-project-name/` 폴더에 프로젝트 파일, `README.md`, `project.yml`을 채웁니다.
+4. 커밋 후 푸시합니다.
+   ```bash
+   git add projects/uos01-project-name
+   git commit -m "[UOS 01] 프로젝트 제출 - project-name"
+   git push origin main
+   ```
+5. 본인 Fork 저장소에서 **Contribute -> Open pull request**를 눌러 PR을 올립니다.
+   - PR 제목 예시: `[UOS 01] 프로젝트 제출 - project-name`
 
 ---
 
-## 6. 제출하지 말아야 할 파일/폴더
+## 5. 제출하지 말아야 할 파일·폴더
 
-아래 파일/폴더는 제출하지 마세요.
-
-- `.git/`
-- `.gitmodules`
-- `.env`
-- `node_modules/`
-- `.venv/`
-- `dist/`
-- `build/`
-- `__pycache__/`
-- 매우 큰 파일
-
-필요한 환경 변수는 `.env` 대신 `.env.example`에 예시 형태로 작성해주세요.
-
----
-
-## 7. 자동 검증 기준
-
-PR이 올라오면 GitHub Actions가 아래 항목을 확인합니다.
-
-- 팀 폴더명이 `teamNN-project-name` 형식인지
-- 팀 폴더 안에 `README.md`가 있는지
-- 팀 폴더 안에 `project.yml`이 있는지
-- required README 섹션이 있는지
-- `project.yml`의 필수 필드가 작성되어 있는지
-- `.gitmodules`, nested `.git`, submodule/gitlink가 없는지
-- 금지 파일/폴더가 없는지
-- 파일 크기가 제한을 넘지 않는지
-
-README 섹션의 required/optional 여부는 운영자가 아래 파일에서 조정할 수 있습니다.
-
-```text
-.github/submission-policy.yml
-```
-
----
-
-## 8. 자동 검증 실패 시 자주 나오는 해결 방법
-
-### `.git` 또는 submodule 관련 오류
-
-```bash
-git rm --cached -r projects/team01-project-name
-rm -rf projects/team01-project-name/.git
-git add projects/team01-project-name
-git commit -m "Fix team01 submission files"
-git push
-```
-
-### `.env` 파일 제출 오류
-
-```bash
-mv projects/team01-project-name/.env projects/team01-project-name/.env.example
-git add projects/team01-project-name/.env.example
-git rm --cached projects/team01-project-name/.env
-git commit -m "Replace .env with .env.example"
-git push
-```
-
-### README 섹션 누락 오류
-
-`templates/TEAM_README_TEMPLATE.md`를 참고해서 누락된 섹션을 추가해주세요.
+- `.git/`, `.gitmodules`
+- `.env` (반드시 `.env.example`로 대체하고 API 키 제거)
+- `.venv/`, `chroma_data/`, `node_modules/`, `dist/`, `build/`, `__pycache__/`
+- 50MB를 넘는 대용량 파일

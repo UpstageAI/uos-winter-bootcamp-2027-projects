@@ -1,4 +1,4 @@
-team_folder_pattern: '^team[0-9]{2}-[a-z0-9][a-z0-9-]*$'
+team_folder_pattern: '^uos[0-9]{2}-[a-z0-9][a-z0-9-]*$'
 require_single_team_folder_per_pr: true
 max_file_size_mb: 50
 
@@ -14,7 +14,7 @@ required_readme_sections:
   - 문제 정의
   - 문제 해결
   - 핵심 기능
-  - 팀원 소개
+  - 참여자 소개
 
 optional_readme_sections:
   - 데모 영상
@@ -34,6 +34,7 @@ forbidden_path_patterns:
   - '(^|/)\.env$'
   - '(^|/)node_modules(/|$)'
   - '(^|/)\.venv(/|$)'
+  - '(^|/)chroma_data(/|$)'
   - '(^|/)dist(/|$)'
   - '(^|/)build(/|$)'
   - '(^|/)__pycache__(/|$)'
